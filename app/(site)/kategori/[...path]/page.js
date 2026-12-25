@@ -5,6 +5,7 @@ import CategoryProducts from './CategoryProducts';
 // Katalogdan kalkmış (eski statik sitede kalan) kategori sayfaları -> /kategoriler
 import KATEGORI_REDIRECTS from '@/lib/kategori-redirects.json';
 import { caturl } from '@/lib/purl';
+import { KATALOG_ROBOTS } from '@/lib/dizin';
 
 const TR = 'tr-TR';
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://klimasun.vercel.app';
@@ -38,6 +39,7 @@ export async function generateMetadata({ params }) {
       : `${cat.name} kategorisinde ${cat.count.toLocaleString(TR)} ürün — fiyat için teklif sepetine ekleyin, aynı gün dönüş yapalım.`
     ).slice(0, 155),
     alternates: { canonical },
+    robots: KATALOG_ROBOTS,
   };
 }
 

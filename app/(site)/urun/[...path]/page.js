@@ -2,6 +2,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import ProductDetail from './ProductDetail';
 import { getProduct, findCategory } from '@/lib/catalog-server';
 import { purl, caturl } from '@/lib/purl';
+import { KATALOG_ROBOTS } from '@/lib/dizin';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://klimasun.vercel.app';
 
@@ -29,6 +30,7 @@ export async function generateMetadata({ params }) {
     title: p.mt || `${p.n} | Klimasun`,
     description: (p.md || p.desc || `${p.n} — ${p.b}. Kurumsal teklif için ürünü sepete ekleyin.`).slice(0, 160),
     alternates: { canonical },
+    robots: KATALOG_ROBOTS,
   };
 }
 
