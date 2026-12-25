@@ -87,4 +87,3 @@ yazılmaz. Anahtarlar yalnızca Actions çalışırken kullanılır.
 | `npm run build` | Katalog + Next.js production build. |
 | `npm run preview` | OpenNext build + yerel Workers önizleme (miniflare). |
 | `npm run deploy` | Elle Cloudflare deploy (normalde Actions yapar). |
-| `npm run lint` | ESLint. |
