@@ -6,6 +6,7 @@ import PRODUCT_PATHS from '@/lib/catalog-slugs.json';
 import CATEGORY_SLUGS from '@/lib/category-slugs.json';
 import { caturl } from '@/lib/purl';
 import { recentSlugs } from '@/lib/store';
+import { KATALOG_DIZINDE } from '@/lib/dizin';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://klimasun.vercel.app';
 
@@ -20,17 +21,22 @@ const STATIC_PATHS = [
   ['/asistan', 0.6, 'weekly'],
 ];
 
+// Katalog dizin dışıyken sitemap'e yazılmayan sabit sayfalar (bkz. lib/dizin.js).
+const KATALOG_PATHS = new Set(['/urunler', '/kategoriler', '/markalar']);
+
 export default async function sitemap() {
   const now = new Date();
 
-  const entries = STATIC_PATHS.map(([path, priority, changeFrequency]) => ({
+  const entries = STATIC_PATHS.filter(
+    ([path]) => KATALOG_DIZINDE || !KATALOG_PATHS.has(path)
+  ).map(([path, priority, changeFrequency]) => ({
     url: `${SITE_URL}${path}`,
     lastModified: now,
     changeFrequency,
     priority,
   }));
 
-  for (const slug of CATEGORY_SLUGS) {
+  for (const slug of KATALOG_DIZINDE ? CATEGORY_SLUGS : []) {
     entries.push({
       url: `${SITE_URL}${caturl(slug)}`,
       lastModified: now,
@@ -39,7 +45,7 @@ export default async function sitemap() {
     });
   }
 
-  for (const productPath of PRODUCT_PATHS) {
+  for (const productPath of KATALOG_DIZINDE ? PRODUCT_PATHS : []) {
     entries.push({
       url: `${SITE_URL}/urun/${productPath}`,
       lastModified: now,

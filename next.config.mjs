@@ -4,6 +4,11 @@ import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Katalog (ürün/kategori/marka/liste) Google dizininde mi? 0: hayır, 1: evet.
+  // Pazaryeri açılınca buradaki '0' değerini '1' yapıp deploy edin. (lib/dizin.js)
+  env: {
+    KATALOG_DIZINDE: process.env.KATALOG_DIZINDE ?? '0',
+  },
   // Eski statik sitenin kök sayfa adresleri (SEO: kalıcı yönlendirme).
   // Eski /urun/*.html ve /kategori/*.html adresleri kendi rotalarında çözülür.
   async redirects() {

@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { getCategoryTree } from '@/lib/catalog-server';
 import { caturl } from '@/lib/purl';
+import { KATALOG_ROBOTS } from '@/lib/dizin';
 
 const TR = 'tr-TR';
 
 export const metadata = {
+  robots: KATALOG_ROBOTS,
   title: 'Kategoriler',
   description: '159 kategoride 9.799+ ürün — pano iklimlendirme, yedek parça, chiller ve daha fazlası.',
 };

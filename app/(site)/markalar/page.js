@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { getBrands } from '@/lib/catalog-server';
 import BrandsBrowser from '@/app/components/site/BrandsBrowser';
+import { KATALOG_ROBOTS } from '@/lib/dizin';
 
 export const metadata = {
+  robots: KATALOG_ROBOTS,
   title: 'Markalar',
   description:
     'Çözüm ortağı markalarımız — RITTAL, Cosmotec, FORM, Carrier. Listede olmayan tüm markaların orijinal ürün ve yedek parçalarını da tedarik ediyoruz.',
